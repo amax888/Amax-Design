@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amax Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e9e9e9;
+      --paper: #ffffff;
+      --ink: #111111;
+      --muted: #707070;
+      --line: #ebebeb;
+      --dark: #101010;
+      --accent: #c49d73;
+      --accent-2: #97a8ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site {
+      width: min(460px, calc(100% - 18px));
+      margin: 12px auto 44px;
+      background: var(--paper);
+      border: 1px solid #dfdfdf;
+    }
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(9px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .top-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .logo {
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+
+    .menu {
+      display: flex;
+      gap: 12px;
+      color: #4d4d4d;
+    }
+
+    .pill {
+      border: 1px solid #cfcfcf;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid #d6d6d6;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 7px;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #555;
+    }
+
+    .lang-btn.active {
+      background: #111;
+      color: #fff;
+    }
+
+    .panel {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 9px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      margin-top: 8px;
+      font-size: clamp(32px, 12vw, 54px);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    .hero p {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #5d5d5d;
+      max-width: 34ch;
+    }
+
+    .hero-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-card {
+      border: 1px solid var(--line);
+      padding: 10px;
+      min-height: 92px;
+    }
+
+    .mini-card h3 {
+      margin-top: 6px;
+      font-size: 20px;
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .labels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .label {
+      font-size: 9px;
+      border-radius: 999px;
+      padding: 5px 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .label:nth-child(1) { background: #ffd8af; }
+    .label:nth-child(2) { background: #bcc9ff; }
+    .label:nth-child(3) { background: #ececec; }
+    .label:nth-child(4) { background: #ffe6de; }
+
+    .quote {
+      background: var(--dark);
+      color: #f2f2f2;
+    }
+
+    .quote h2 {
+      font-size: clamp(30px, 10vw, 50px);
+      letter-spacing: -0.03em;
+      line-height: 0.9;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+
+    .quote p {
+      margin-top: 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.76);
+      max-width: 35ch;
+    }
+
+    .poster {
+      min-height: 120px;
+      background: linear-gradient(130deg, #f6f6f6, #c9c9c9);
+      border: 1px solid #d6d6d6;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    .poster b {
+      font-size: clamp(24px, 8vw, 38px);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .dark-banner {
+      background: #131313;
+      color: #f4f4f4;
+      padding: 20px 14px;
+    }
+
+    .dark-banner b {
+      display: block;
+      font-size: clamp(28px, 11vw, 46px);
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .dark-banner p {
+      margin-top: 10px;
+      font-size: 10px;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .logo-slab {
+      border: 1px solid #ddd;
+      margin-top: 12px;
+      padding: 12px;
+      background: linear-gradient(90deg, #ffe670 0 14%, #00a1ff 14% 28%, #ff5f93 28% 42%, #f7f7f7 42% 100%);
+    }
+
+    .logo-slab b {
+      display: block;
+      font-size: clamp(34px, 14vw, 58px);
+      line-height: 0.82;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      color: #111;
+      mix-blend-mode: multiply;
+    }
+
+    .tiny-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+    }
+
+    .tiny-grid article {
+      border: 1px solid var(--line);
+      background: #fbfbfb;
+      padding: 10px 8px;
+      min-height: 84px;
+    }
+
+    .tiny-grid h5 {
+      font-size: 11px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .tiny-grid p {
+      margin-top: 6px;
+      font-size: 9px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .services h3,
+    .portfolio h3,
+    .about h3,
+    .contact h3 {
+      margin-top: 8px;
+      font-size: clamp(26px, 9vw, 44px);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .service-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .service-item {
+      border: 1px solid var(--line);
+      padding: 10px;
+      display: grid;
+      gap: 6px;
+      background: #fbfbfb;
+    }
+
+    .service-item h4 {
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .service-item p {
+      color: #606060;
+      font-size: 11px;
+    }
+
+    .media {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .media img {
+      aspect-ratio: 16/10;
+    }
+
+    .meta {
+      padding: 8px 9px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #565656;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .grid-2 .media img {
+      aspect-ratio: 1/1;
+    }
+
+    .statement {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: #f8f8f8;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .process {
+      margin-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .process li {
+      list-style: none;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 10px;
+    }
+
+    .process span {
+      font-size: 9px;
+      color: #707070;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+    }
+
+    .process b {
+      display: block;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    .process p {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #626262;
+    }
+
+    form {
+      margin-top: 12px;
+      display: grid;
+      gap: 7px;
+    }
+
+    input, textarea, button {
+      font: inherit;
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid #d8d8d8;
+      padding: 10px 11px;
+      font-size: 12px;
+      background: #fff;
+    }
+
+    button {
+      border: 1px solid #131313;
+      background: #131313;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    button:hover {
+      background: #fff;
+      color: #111;
+    }
+
+    .footer {
+      background: #f7f7f7;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #626262;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Vietnamese diacritics need a bit more vertical breathing room. */
+    html[lang="vi"] .hero h1 {
+      line-height: 0.95;
+      letter-spacing: -0.032em;
+    }
+
+    html[lang="vi"] .quote h2 {
+      line-height: 0.95;
+      letter-spacing: -0.024em;
+    }
+
+    html[lang="vi"] .dark-banner b {
+      line-height: 0.93;
+      letter-spacing: -0.024em;
+    }
+
+    html[lang="vi"] .services h3,
+    html[lang="vi"] .portfolio h3,
+    html[lang="vi"] .about h3,
+    html[lang="vi"] .contact h3 {
+      line-height: 0.94;
+      letter-spacing: -0.024em;
+    }
+
+    html[lang="vi"] .poster b {
+      line-height: 0.97;
+      letter-spacing: -0.03em;
+    }
+
+    @media (max-width: 390px) {
+      .menu {
+        display: none;
+      }
+
+      .hero-grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .tiny-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header class="top">
+      <div class="top-inner">
+        <a class="logo" href="#">Amax</a>
+        <nav class="menu">
+          <a href="#services" data-i18n="navServices">Services</a>
+          <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
+          <a href="#about" data-i18n="navAbout">About</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        </nav>
+        <div class="top-actions">
+          <div class="lang-switch">
+            <button class="lang-btn active" type="button" data-lang="vi">VI</button>
+            <button class="lang-btn" type="button" data-lang="en">EN</button>
+          </div>
+          <a class="pill" href="#contact" data-i18n="headerStart">Start</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel hero" id="home">
+      <span class="kicker" data-i18n="heroKicker">Homepage / Amax Design</span>
+      <h1 data-i18n-html="heroTitle">Create Presence<br>Not Just Renders.</h1>
+      <p data-i18n="heroDesc">A minimal website inspired by editorial collage layouts. We build architecture and interior visuals with bold typography and high-end atmosphere.</p>
+      <div class="hero-grid">
+        <article class="mini-card">
+          <span class="kicker" data-i18n="heroCardFocus">Focus</span>
+          <h3 data-i18n="heroCardLuxury">Luxury CGI</h3>
+        </article>
+        <article class="mini-card">
+          <span class="kicker" data-i18n="heroCardStudio">Studio</span>
+          <h3 data-i18n="heroCardVn">Viet Nam</h3>
+        </article>
+      </div>
+      <div class="labels">
+        <span class="label" data-i18n="tagArchitecture">Architecture</span>
+        <span class="label" data-i18n="tagInterior">Interior</span>
+        <span class="label" data-i18n="tagLandscape">Landscape</span>
+        <span class="label" data-i18n="tagAnimation">Animation</span>
+      </div>
+    </section>
+
+    <section class="panel quote">
+      <span class="kicker" style="color: rgba(255,255,255,0.6);" data-i18n="quoteKicker">Creative Direction</span>
+      <h2 data-i18n-html="quoteTitle">Digital<br>Elegance<br>For Brands.</h2>
+      <p data-i18n="quoteDesc">Every section is animated on scroll for smooth storytelling and a modern premium feel.</p>
+    </section>
+
+    <section class="panel">
+      <span class="kicker" data-i18n="visualKicker">Visual Card</span>
+      <div class="poster">
+        <b data-i18n-html="visualTitle">Developer<br>Insight</b>
+      </div>
+      <div class="tiny-grid">
+        <article>
+          <h5 data-i18n="tinyBrandTitle">Brand DNA</h5>
+          <p data-i18n="tinyBrandDesc">Minimal</p>
+        </article>
+        <article>
+          <h5 data-i18n="tinyLayoutTitle">Layout</h5>
+          <p data-i18n="tinyLayoutDesc">Asymmetric</p>
+        </article>
+        <article>
+          <h5 data-i18n="tinyMotionTitle">Motion</h5>
+          <p data-i18n="tinyMotionDesc">Smooth</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel dark-banner">
+      <span class="kicker" style="color: rgba(255,255,255,0.6);" data-i18n="statementKicker">Statement</span>
+      <b data-i18n-html="statementTitle">Never<br>Same<br>Layout.</b>
+      <p data-i18n="statementDesc">Experimental strip inspired by dash style pages</p>
+    </section>
+
+    <section id="services" class="panel services">
+      <span class="kicker" data-i18n="servicesKicker">Services</span>
+      <h3 data-i18n="servicesTitle">What We Offer</h3>
+      <div class="service-list">
+        <article class="service-item">
+          <h4 data-i18n="service1Title">Architectural Visualization</h4>
+          <p data-i18n="service1Desc">Photoreal exterior images for villas, towers and urban projects.</p>
+        </article>
+        <article class="service-item">
+          <h4 data-i18n="service2Title">Interior Rendering</h4>
+          <p data-i18n="service2Desc">Styling-led interior visual packs for launch campaigns.</p>
+        </article>
+        <article class="service-item">
+          <h4 data-i18n="service3Title">Landscape + Masterplan</h4>
+          <p data-i18n="service3Desc">Context-rich composition for large scale developments.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="portfolio" class="panel portfolio">
+      <span class="kicker" data-i18n="portfolioKicker">Portfolio</span>
+      <h3 data-i18n="portfolioTitle">Selected Works</h3>
+      <article class="media">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=80" alt="villa render">
+        <div class="meta"><span data-i18n="project1Name">Monolith Villa</span><span data-i18n="project1Type">Exterior</span></div>
+      </article>
+      <div class="grid-2">
+        <article class="media">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?auto=format&fit=crop&w=900&q=80" alt="interior render">
+          <div class="meta"><span data-i18n="project2Name">Living</span><span data-i18n="project2Type">Interior</span></div>
+        </article>
+        <article class="media">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=900&q=80" alt="facade render">
+          <div class="meta"><span data-i18n="project3Name">Urban</span><span data-i18n="project3Type">Facade</span></div>
+        </article>
+      </div>
+      <article class="media">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80" alt="kitchen render">
+        <div class="meta"><span data-i18n="project4Name">Penthouse</span><span data-i18n="project4Type">Kitchen</span></div>
+      </article>
+      <div class="logo-slab">
+        <b>RQN</b>
+      </div>
+    </section>
+
+    <section id="about" class="panel about">
+      <span class="kicker" data-i18n="aboutKicker">About</span>
+      <h3 data-i18n="aboutTitle">Bold, Minimal, Modern.</h3>
+      <div class="statement">
+        <span data-i18n="aboutDesc">Amax Design combines mood-driven art direction with technical precision. The process is collaborative, fast and built for real estate branding.</span>
+      </div>
+      <ul class="process">
+        <li>
+          <span data-i18n="step1No">01</span>
+          <div>
+            <b data-i18n="step1Title">Direction Workshop</b>
+            <p data-i18n="step1Desc">Collect references, align visual tone and target buyers.</p>
+          </div>
+        </li>
+        <li>
+          <span data-i18n="step2No">02</span>
+          <div>
+            <b data-i18n="step2Title">Look Development</b>
+            <p data-i18n="step2Desc">Define camera language, lighting and material identity.</p>
+          </div>
+        </li>
+        <li>
+          <span data-i18n="step3No">03</span>
+          <div>
+            <b data-i18n="step3Title">Production</b>
+            <p data-i18n="step3Desc">Deliver high-resolution assets for web, social and sales kits.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" class="panel contact">
+      <span class="kicker" data-i18n="contactKicker">Contact</span>
+      <h3 data-i18n="contactTitle">Start Your Project</h3>
+      <form>
+        <input type="text" placeholder="Full name" data-i18n-placeholder="formName">
+        <input type="email" placeholder="Work email" data-i18n-placeholder="formEmail">
+        <input type="text" placeholder="Project type" data-i18n-placeholder="formProject">
+        <textarea rows="4" placeholder="Tell us about your brief" data-i18n-placeholder="formBrief"></textarea>
+        <button type="button" data-i18n="formButton">Send Request</button>
+      </form>
+    </section>
+
+    <footer class="panel footer">
+      <span data-i18n="footerStudio">Amax Design Studio</span>
+      <span data-i18n="footerLocation">Da Nang, Viet Nam</span>
+      <span>hello@amaxdesign.vn</span>
+    </footer>
+  </div>
+
+  <script>
+    const panels = document.querySelectorAll(".panel");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (!entry.target.dataset.animated) {
+            entry.target.animate(
+              [
+                { transform: "translateY(26px)", opacity: 0 },
+                { transform: "translateY(0)", opacity: 1 }
+              ],
+              {
+                duration: 780,
+                easing: "cubic-bezier(.23,.7,.25,1)",
+                fill: "both"
+              }
+            );
+            entry.target.dataset.animated = "true";
+          }
+        }
+      });
+    }, { threshold: 0.16 });
+
+    panels.forEach((panel) => observer.observe(panel));
+
+    const translations = {
+      vi: {
+        title: "Amax Design",
+        navServices: "Dịch vụ",
+        navPortfolio: "Dự án",
+        navAbout: "Giới thiệu",
+        navContact: "Liên hệ",
+        headerStart: "Bắt đầu",
+        heroKicker: "Trang chủ / Amax Design",
+        heroTitle: "Tạo dấu ấn<br>không chỉ render.",
+        heroDesc: "Website tối giản lấy cảm hứng từ bố cục editorial collage. Chúng tôi tạo visual kiến trúc và nội thất với typography táo bạo và cảm giác cao cấp.",
+        heroCardFocus: "Trọng tâm",
+        heroCardLuxury: "CGI cao cấp",
+        heroCardStudio: "Studio",
+        heroCardVn: "Việt Nam",
+        tagArchitecture: "Kiến trúc",
+        tagInterior: "Nội thất",
+        tagLandscape: "Cảnh quan",
+        tagAnimation: "Chuyển động",
+        quoteKicker: "Định hướng sáng tạo",
+        quoteTitle: "Tinh tế<br>số hóa<br>cho thương hiệu.",
+        quoteDesc: "Mỗi section đều có animation khi cuộn để tạo trải nghiệm kể chuyện mượt và hiện đại.",
+        visualKicker: "Thẻ hình ảnh",
+        visualTitle: "Góc nhìn<br>thiết kế",
+        tinyBrandTitle: "DNA thương hiệu",
+        tinyBrandDesc: "Tối giản",
+        tinyLayoutTitle: "Bố cục",
+        tinyLayoutDesc: "Bất đối xứng",
+        tinyMotionTitle: "Chuyển động",
+        tinyMotionDesc: "Mượt mà",
+        statementKicker: "Thông điệp",
+        statementTitle: "Không bao giờ<br>lặp lại<br>bố cục.",
+        statementDesc: "Dải nội dung thử nghiệm lấy cảm hứng từ phong cách Dash",
+        servicesKicker: "Dịch vụ",
+        servicesTitle: "Chúng tôi cung cấp",
+        service1Title: "Phối cảnh kiến trúc",
+        service1Desc: "Hình ảnh ngoại thất photoreal cho villa, tòa tháp và dự án đô thị.",
+        service2Title: "Phối cảnh nội thất",
+        service2Desc: "Bộ hình nội thất định hướng styling cho chiến dịch ra mắt.",
+        service3Title: "Cảnh quan + quy hoạch",
+        service3Desc: "Bố cục giàu ngữ cảnh cho các dự án quy mô lớn.",
+        portfolioKicker: "Dự án",
+        portfolioTitle: "Công trình tiêu biểu",
+        project1Name: "Monolith Villa",
+        project1Type: "Ngoại thất",
+        project2Name: "Living",
+        project2Type: "Nội thất",
+        project3Name: "Urban",
+        project3Type: "Mặt dựng",
+        project4Name: "Penthouse",
+        project4Type: "Bếp",
+        aboutKicker: "Giới thiệu",
+        aboutTitle: "Táo bạo, tối giản, hiện đại.",
+        aboutDesc: "Amax Design kết hợp art direction giàu cảm xúc cùng độ chính xác kỹ thuật. Quy trình cộng tác nhanh và tối ưu cho thương hiệu bất động sản.",
+        step1No: "01",
+        step1Title: "Workshop định hướng",
+        step1Desc: "Thu thập tham chiếu, thống nhất tông hình ảnh và chân dung khách hàng mục tiêu.",
+        step2No: "02",
+        step2Title: "Phát triển visual",
+        step2Desc: "Xác định ngôn ngữ góc máy, ánh sáng và nhận diện vật liệu.",
+        step3No: "03",
+        step3Title: "Sản xuất",
+        step3Desc: "Bàn giao hình ảnh độ phân giải cao cho web, social và bộ sales kit.",
+        contactKicker: "Liên hệ",
+        contactTitle: "Bắt đầu dự án của bạn",
+        formName: "Họ và tên",
+        formEmail: "Email công việc",
+        formProject: "Loại dự án",
+        formBrief: "Mô tả nhanh brief của bạn",
+        formButton: "Gửi yêu cầu",
+        footerStudio: "Amax Design Studio",
+        footerLocation: "Đà Nẵng, Việt Nam"
+      },
+      en: {
+        title: "Amax Design",
+        navServices: "Services",
+        navPortfolio: "Portfolio",
+        navAbout: "About",
+        navContact: "Contact",
+        headerStart: "Start",
+        heroKicker: "Homepage / Amax Design",
+        heroTitle: "Create Presence<br>Not Just Renders.",
+        heroDesc: "A minimal website inspired by editorial collage layouts. We build architecture and interior visuals with bold typography and high-end atmosphere.",
+        heroCardFocus: "Focus",
+        heroCardLuxury: "Luxury CGI",
+        heroCardStudio: "Studio",
+        heroCardVn: "Viet Nam",
+        tagArchitecture: "Architecture",
+        tagInterior: "Interior",
+        tagLandscape: "Landscape",
+        tagAnimation: "Animation",
+        quoteKicker: "Creative Direction",
+        quoteTitle: "Digital<br>Elegance<br>For Brands.",
+        quoteDesc: "Every section is animated on scroll for smooth storytelling and a modern premium feel.",
+        visualKicker: "Visual Card",
+        visualTitle: "Developer<br>Insight",
+        tinyBrandTitle: "Brand DNA",
+        tinyBrandDesc: "Minimal",
+        tinyLayoutTitle: "Layout",
+        tinyLayoutDesc: "Asymmetric",
+        tinyMotionTitle: "Motion",
+        tinyMotionDesc: "Smooth",
+        statementKicker: "Statement",
+        statementTitle: "Never<br>Same<br>Layout.",
+        statementDesc: "Experimental strip inspired by dash style pages",
+        servicesKicker: "Services",
+        servicesTitle: "What We Offer",
+        service1Title: "Architectural Visualization",
+        service1Desc: "Photoreal exterior images for villas, towers and urban projects.",
+        service2Title: "Interior Rendering",
+        service2Desc: "Styling-led interior visual packs for launch campaigns.",
+        service3Title: "Landscape + Masterplan",
+        service3Desc: "Context-rich composition for large scale developments.",
+        portfolioKicker: "Portfolio",
+        portfolioTitle: "Selected Works",
+        project1Name: "Monolith Villa",
+        project1Type: "Exterior",
+        project2Name: "Living",
+        project2Type: "Interior",
+        project3Name: "Urban",
+        project3Type: "Facade",
+        project4Name: "Penthouse",
+        project4Type: "Kitchen",
+        aboutKicker: "About",
+        aboutTitle: "Bold, Minimal, Modern.",
+        aboutDesc: "Amax Design combines mood-driven art direction with technical precision. The process is collaborative, fast and built for real estate branding.",
+        step1No: "01",
+        step1Title: "Direction Workshop",
+        step1Desc: "Collect references, align visual tone and target buyers.",
+        step2No: "02",
+        step2Title: "Look Development",
+        step2Desc: "Define camera language, lighting and material identity.",
+        step3No: "03",
+        step3Title: "Production",
+        step3Desc: "Deliver high-resolution assets for web, social and sales kits.",
+        contactKicker: "Contact",
+        contactTitle: "Start Your Project",
+        formName: "Full name",
+        formEmail: "Work email",
+        formProject: "Project type",
+        formBrief: "Tell us about your brief",
+        formButton: "Send Request",
+        footerStudio: "Amax Design Studio",
+        footerLocation: "Da Nang, Viet Nam"
+      }
+    };
+
+    const langButtons = document.querySelectorAll(".lang-btn");
+
+    const applyLanguage = (lang) => {
+      const selected = translations[lang] ? lang : "vi";
+      const dictionary = translations[selected];
+      document.documentElement.lang = selected;
+      document.title = dictionary.title;
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (dictionary[key]) element.textContent = dictionary[key];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+        const key = element.dataset.i18nHtml;
+        if (dictionary[key]) element.innerHTML = dictionary[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+        const key = element.dataset.i18nPlaceholder;
+        if (dictionary[key]) element.placeholder = dictionary[key];
+      });
+
+      langButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.lang === selected);
+      });
+    };
+
+    langButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selectedLang = button.dataset.lang;
+        applyLanguage(selectedLang);
+        localStorage.setItem("amax-language", selectedLang);
+      });
+    });
+
+    applyLanguage(localStorage.getItem("amax-language") || "vi");
+  </script>
+</body>
+</html>
